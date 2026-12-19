@@ -28,6 +28,7 @@
 
   const STORAGE_PROGRESS_KEY = "modul-informatika-progress-v1";
   const STORAGE_SYNC_URL_KEY = "modul-informatika-sync-url-v1";
+  const DEFAULT_SYNC_URL = "https://modul-informatika-digital-default-rtdb.asia-southeast1.firebasedatabase.app/modul-progress.json";
 
   const state = {
     catalog: null,
@@ -148,7 +149,8 @@
           };
         }
       }
-      state.syncUrl = (localStorage.getItem(STORAGE_SYNC_URL_KEY) || "").trim();
+      const savedUrl = localStorage.getItem(STORAGE_SYNC_URL_KEY);
+      state.syncUrl = savedUrl !== null ? savedUrl.trim() : DEFAULT_SYNC_URL;
       updateSyncIndicator(state.syncUrl ? "connected" : "local");
     } catch (e) {}
   }
