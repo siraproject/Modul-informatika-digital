@@ -238,20 +238,24 @@ button {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-md);
-  background: #111111;
-  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  background: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-[data-theme="dark"] .brand-mark {
-  background: #f2f4f5;
-  color: #111111;
+.brand-icon-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+}
+
+[data-theme="dark"] .brand-icon-img {
+  filter: invert(1);
 }
 
 .brand-text {

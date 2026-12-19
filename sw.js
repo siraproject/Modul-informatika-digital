@@ -1,11 +1,12 @@
-const CACHE_NAME = "modul-informatika-v3";
+const CACHE_NAME = "modul-informatika-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/css/styles.css",
   "./assets/js/app.js",
-  "./assets/favicon.svg",
+  "./assets/favicon.png",
+  "./assets/icon-logo.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./data/catalog.json",
