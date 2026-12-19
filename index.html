@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Informatika — Sirajuddin Sudirman, S.Pd., M.Pd.</title>
+  <meta name="description" content="Modul Digital Pembelajaran Mendalam Informatika Fase D — Sirajuddin Sudirman, S.Pd., M.Pd." />
+  <meta name="theme-color" content="#88bbd6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Modul Informatika" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('modul-digital-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigasi -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Modul">
+      <div class="sidebar-header">
+        <a href="#beranda" class="brand" id="brandLink">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 7.5 12 3.5l7 4v9l-7 4-7-4v-9Z"/>
+              <path d="m5 7.5 7 4.5 7-4.5"/>
+              <path d="M12 12v8.5"/>
+              <circle cx="12" cy="3.5" r="1.3" fill="currentColor"/>
+              <circle cx="5" cy="7.5" r="1.3" fill="currentColor"/>
+              <circle cx="19" cy="7.5" r="1.3" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+              <circle cx="5" cy="16.5" r="1.3" fill="currentColor"/>
+              <circle cx="19" cy="16.5" r="1.3" fill="currentColor"/>
+              <circle cx="12" cy="20.5" r="1.3" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Modul Informatika</span>
+            <span class="brand-sub">Sirajuddin Sudirman, S.Pd., M.Pd.</span>
+          </span>
+        </a>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Tutup navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Switcher Kelas -->
+      <div class="grade-switcher" id="gradeSwitcher" role="tablist" aria-label="Pilih Kelas"></div>
+
+      <!-- Trigger Pencarian di Sidebar -->
+      <div class="sidebar-search-wrap">
+        <button id="sidebarSearchBtn" class="sidebar-search-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span>Cari materi RPM…</span>
+        </button>
+      </div>
+
+      <!-- Daftar Menu -->
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Daftar Isi"></nav>
+
+      <div class="sidebar-footer">
+        <span id="sidebarFooterMeta">Fase D · Semester Genap</span>
+      </div>
+    </aside>
+
+    <!-- Area Utama -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="burger-btn mobile-only" aria-label="Buka menu navigasi">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3.5" x2="20.5" y1="6.5" y2="6.5"/>
+              <line x1="3.5" x2="20.5" y1="12" y2="12"/>
+              <line x1="3.5" x2="20.5" y1="17.5" y2="17.5"/>
+            </svg>
+          </button>
+          <div id="topbarBreadcrumb" class="topbar-breadcrumb">Beranda</div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="syncBtn" class="icon-btn" type="button" title="Sinkronisasi Progres Online" aria-label="Sinkronisasi Progres Online">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+            <span id="syncDot" class="sync-dot" aria-hidden="true"></span>
+          </button>
+          <button id="topbarSearchBtn" class="action-btn" type="button" aria-label="Cari materi RPM">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="action-label">Cari</span>
+          </button>
+          <button id="themeToggleBtn" class="icon-btn" type="button" title="Ganti mode terang / gelap" aria-label="Ganti mode warna">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="contentArea" class="content-area" tabindex="-1">
+        <div class="loading-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Memuat modul digital…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Pencarian Cepat (Hanya RPM, tanpa shortcut hint) -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="searchModalLabel" hidden>
+    <div class="search-modal-backdrop" id="searchModalBackdrop"></div>
+    <div class="search-modal-panel">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Cari materi RPM semua kelas (misal: biner, ozobot, 7 / P08)…" autocomplete="off" aria-labelledby="searchModalLabel" />
+        <span id="searchModalLabel" class="sr-only">Pencarian Materi RPM</span>
+        <button id="closeSearchBtn" class="icon-btn" type="button" aria-label="Tutup pencarian">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="searchResults" class="search-results" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Modal Sinkronisasi Online (Laptop <-> HP) -->
+  <div id="syncModal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle" hidden>
+    <div class="search-modal-backdrop" id="syncModalBackdrop"></div>
+    <div class="search-modal-panel sync-modal-panel">
+      <div class="sync-modal-header">
+        <h3 id="syncModalTitle">Sinkronisasi Progres Online</h3>
+        <button id="closeSyncBtn" class="icon-btn" type="button" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sync-modal-body">
+        <p class="sync-desc">
+          Masukkan URL database online (misal <strong>Firebase Realtime Database</strong> gratis) agar status <em>Selesai Diajarkan</em> otomatis sinkron antara Laptop dan HP.
+        </p>
+        <label class="sync-label" for="syncUrlInput">URL Endpoint Sinkronisasi (JSON)</label>
+        <input id="syncUrlInput" class="sync-input" type="url" placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app/progress.json" />
+        <div id="syncStatusMsg" class="sync-status-msg"></div>
+        <div class="sync-actions">
+          <button id="saveSyncUrlBtn" class="primary-btn" type="button">Simpan &amp; Sinkronkan</button>
+          <button id="syncNowBtn" class="action-btn" type="button">Tarik Data Sekarang</button>
+          <button id="clearSyncUrlBtn" class="action-btn" type="button">Putuskan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="Kembali ke atas" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

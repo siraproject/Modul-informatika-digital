@@ -1,0 +1,33 @@
+{
+  "title": "Modul Informatika",
+  "author": "Sirajuddin Sudirman, S.Pd., M.Pd.",
+  "phase": "Fase D",
+  "semester": "Semester Genap",
+  "year": "2026/2027",
+  "grades": [
+    {
+      "id": "kelas-7",
+      "kelas": "7",
+      "label": "Kelas VII",
+      "shortLabel": "Kelas 7",
+      "status": "ready",
+      "dataUrl": "data/kelas-7.json"
+    },
+    {
+      "id": "kelas-8",
+      "kelas": "8",
+      "label": "Kelas VIII",
+      "shortLabel": "Kelas 8",
+      "status": "ready",
+      "dataUrl": "data/kelas-8.json"
+    },
+    {
+      "id": "kelas-9",
+      "kelas": "9",
+      "label": "Kelas IX",
+      "shortLabel": "Kelas 9",
+      "status": "ready",
+      "dataUrl": "data/kelas-9.json"
+    }
+  ]
+}
