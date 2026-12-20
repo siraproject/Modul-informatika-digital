@@ -150,7 +150,12 @@
         }
       }
       const savedUrl = localStorage.getItem(STORAGE_SYNC_URL_KEY);
-      state.syncUrl = savedUrl !== null ? savedUrl.trim() : DEFAULT_SYNC_URL;
+      if (savedUrl && savedUrl.includes("console.firebase.google.com")) {
+        state.syncUrl = DEFAULT_SYNC_URL;
+        localStorage.setItem(STORAGE_SYNC_URL_KEY, DEFAULT_SYNC_URL);
+      } else {
+        state.syncUrl = savedUrl !== null ? savedUrl.trim() : DEFAULT_SYNC_URL;
+      }
       updateSyncIndicator(state.syncUrl ? "connected" : "local");
     } catch (e) {}
   }
@@ -305,6 +310,143 @@
     return String(n).padStart(2, "0");
   }
 
+  let toastTimer = null;
+  function showToast(msg) {
+    let toast = document.getElementById("appToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "appToast";
+      toast.className = "toast-notice";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2400);
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {}
+    }
+    // Fallback agar tetap bekerja di HTTP lokal / browser lama
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function extractRpmContext(meeting) {
+    const blocks = (meeting.rpm && meeting.rpm.blocks) || [];
+    let tp = "";
+    let pemahaman = "";
+    let lintas = [];
+    let inLintas = false;
+
+    for (const b of blocks) {
+      if (b.type === "kv") {
+        const lbl = (b.label || "").toLowerCase();
+        if (lbl.includes("tujuan pembelajaran")) tp = b.text;
+        else if (lbl.includes("pemahaman bermakna")) pemahaman = b.text;
+      } else if (b.type === "h3") {
+        inLintas = (b.text || "").toLowerCase().includes("lintas disiplin");
+      } else if (b.type === "h2") {
+        inLintas = false;
+      } else if (inLintas && b.type === "bullet_list") {
+        lintas = b.items.map((it) => (it.label ? `${it.label}: ${it.text}` : it.text));
+        inLintas = false;
+      }
+    }
+    return { tp, pemahaman, lintas };
+  }
+
+  function buildAiPrompt(meeting, mode) {
+    const d = state.data;
+    const ctx = extractRpmContext(meeting);
+    const kelasInfo = `${d ? d.label : "Kelas VII"} SMP (Fase D)`;
+    const mediaInfo = meeting.moda || (d && d.identity && d.identity["Media Interaktif Utama"]) || "Papan Interaktif Digital (PID) & Lab Komputer";
+
+    const headerLines = [
+      `Saya adalah guru Informatika ${kelasInfo} yang akan mengajar Pertemuan Ke-${meeting.number}.`,
+      ``,
+      `Konteks Pembelajaran:`,
+      `- Bab: ${meeting.bab}`,
+      `- Topik: ${meeting.topic}`,
+      meeting.elemen ? `- Elemen: ${meeting.elemen}` : "",
+      ctx.tp ? `- Tujuan Pembelajaran: ${ctx.tp}` : "",
+      ctx.pemahaman ? `- Pemahaman Bermakna: ${ctx.pemahaman}` : "",
+      `- Alokasi Waktu: ${meeting.jp || "3 JP (120 menit)"}`,
+      `- Media Utama: ${mediaInfo}`,
+      ctx.lintas.length ? `- Keterhubungan Lintas Disiplin: ${ctx.lintas.join(" | ")}` : "",
+    ].filter((l) => l !== "");
+
+    const closing = [
+      ``,
+      `Ketentuan Penyajian:`,
+      `- Gunakan Bahasa Indonesia yang komunikatif, terstruktur rapi, dan mudah dipahami siswa SMP.`,
+      `- Gunakan contoh yang dekat dengan keseharian siswa SMP di Indonesia.`,
+      `- Siap langsung digunakan saat mengajar di kelas atau ditampilkan di Papan Interaktif Digital (PID).`,
+    ];
+
+    let taskLines = [];
+    if (mode === "materi") {
+      taskLines = [
+        ``,
+        `Tolong buatkan **Materi Ajar & Analogi Sederhana** untuk topik di atas, meliputi:`,
+        `1. Penjelasan konsep inti secara ringkas dan runtut untuk siswa SMP.`,
+        `2. Analogi sederhana dari kehidupan sehari-hari agar siswa cepat paham.`,
+        `3. 3 miskonsepsi umum yang sering dialami siswa beserta cara meluruskannya.`,
+        `4. Ide visual/diagram singkat yang menarik untuk ditampilkan di layar PID.`,
+      ];
+    } else if (mode === "alur") {
+      taskLines = [
+        ``,
+        `Tolong rancangkan **Alur & Aktivitas Pembelajaran Mendalam** (${meeting.jp || "3 JP / 120 menit"}) dengan prinsip Berkesadaran, Bermakna, dan Menggembirakan:`,
+        `1. Pembukaan & ice breaking singkat (15 menit) yang langsung memancing rasa ingin tahu.`,
+        `2. Kegiatan Inti (90 menit) dibagi jelas menjadi tahap Memahami, Mengaplikasi, dan Merefleksi — sertakan aktivitas interaktif di PID/Lab.`,
+        `3. Strategi diferensiasi singkat (untuk siswa yang perlu pendampingan dan siswa yang cepat paham).`,
+        `4. Penutup & refleksi bermakna (15 menit).`,
+      ];
+    } else if (mode === "dunia_nyata") {
+      taskLines = [
+        ``,
+        `Tolong buatkan **Integrasi Dunia Nyata & Konteks Sehari-hari** untuk topik di atas, meliputi:`,
+        `1. 3 contoh penerapan nyata yang sangat dekat dengan kehidupan siswa SMP di Indonesia (di sekolah, rumah, atau lingkungan sekitar).`,
+        `2. 1 studi kasus kontekstual singkat lengkap dengan 3 pertanyaan diskusi pemicu berpikir kritis.`,
+        `3. Ide proyek mini atau aksi nyata sederhana yang bisa langsung dipraktikkan siswa.`,
+        `4. Keterkaitannya dengan mata pelajaran lain (lintas disiplin).`,
+      ];
+    } else {
+      // Paket Lengkap: Materi + Alur Pembelajaran + Integrasi Dunia Nyata
+      taskLines = [
+        ``,
+        `Tolong bantu saya menyiapkan bahan ajar lengkap untuk topik di atas dalam 3 bagian terstruktur:`,
+        `1. **Ringkasan Materi & Analogi:** Penjelasan konsep inti yang mudah dipahami siswa SMP disertai analogi sederhana dan ide tampilan visual di PID.`,
+        `2. **Alur Pembelajaran Mendalam (120 Menit):** Langkah praktis Pembukaan (ice breaking), Inti (Memahami, Mengaplikasi, Merefleksi), dan Penutup dengan prinsip Berkesadaran, Bermakna, dan Menggembirakan.`,
+        `3. **Integrasi Dunia Nyata:** 2–3 contoh nyata keseharian siswa SMP di Indonesia + 1 studi kasus diskusi singkat yang relevan lintas disiplin.`,
+      ];
+    }
+
+    return [...headerLines, ...taskLines, ...closing].join("\n");
+  }
+
   function dropdownChevronSvg() {
     return `<svg class="dropdown-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
   }
@@ -356,7 +498,7 @@
     }
   }
 
-  async function loadGrade(gradeId) {
+  async function loadGrade(gradeId, opts = {}) {
     const gradeMeta = state.catalog.grades.find((g) => g.id === gradeId);
     if (!gradeMeta) return;
 
@@ -368,21 +510,25 @@
       state.data = null;
       el.sidebarNav.innerHTML = `<div class="nav-section-label">${esc(gradeMeta.label)}</div>
         <p style="padding:0 10px;font-size:13px;color:var(--text-muted);">Belum dimuat. Modul siap ditambahkan menggunakan skrip ekstraktor.</p>`;
-      el.topbarBreadcrumb.innerHTML = `<strong>${esc(gradeMeta.label)}</strong>`;
-      el.contentArea.innerHTML = `
-        <div class="empty-state">
-          <div class="eyebrow">Segera Hadir · ${esc(gradeMeta.label)}</div>
-          <h2>Modul ${esc(gradeMeta.label)} Siap Ditambahkan</h2>
-          <p>Struktur modul digital ini sudah mendukung multi-kelas. Jika tampilan Kelas VII sudah sesuai, file <code>.docx</code> ${esc(gradeMeta.label)} dapat langsung diekstrak ke <code>${esc(gradeMeta.dataUrl)}</code>.</p>
-          <button type="button" class="primary-btn" id="backToK7Btn">Kembali ke Kelas VII</button>
-        </div>`;
-      const btn = document.getElementById("backToK7Btn");
-      if (btn) btn.addEventListener("click", () => loadGrade("kelas-7").then(() => navigate("#beranda")));
+      if (!opts.preserveView) {
+        el.topbarBreadcrumb.innerHTML = `<strong>${esc(gradeMeta.label)}</strong>`;
+        el.contentArea.innerHTML = `
+          <div class="empty-state">
+            <div class="eyebrow">Segera Hadir · ${esc(gradeMeta.label)}</div>
+            <h2>Modul ${esc(gradeMeta.label)} Siap Ditambahkan</h2>
+            <p>Struktur modul digital ini sudah mendukung multi-kelas.</p>
+            <button type="button" class="primary-btn" id="backToK7Btn">Kembali ke Kelas VII</button>
+          </div>`;
+        const btn = document.getElementById("backToK7Btn");
+        if (btn) btn.addEventListener("click", () => loadGrade("kelas-7").then(() => navigate("#beranda")));
+      }
       return;
     }
 
     if (!state.gradeCache[gradeId]) {
-      el.contentArea.innerHTML = `<div class="loading-state"><div class="spinner"></div><p>Memuat ${esc(gradeMeta.label)}…</p></div>`;
+      if (!opts.preserveView) {
+        el.contentArea.innerHTML = `<div class="loading-state"><div class="spinner"></div><p>Memuat ${esc(gradeMeta.label)}…</p></div>`;
+      }
       const res = await fetch(gradeMeta.dataUrl);
       if (!res.ok) throw new Error(`Gagal memuat ${gradeMeta.dataUrl}`);
       state.gradeCache[gradeId] = await res.json();
@@ -458,8 +604,11 @@
       btn.addEventListener("click", async () => {
         const id = btn.dataset.grade;
         if (id === state.activeGradeId) return;
-        await loadGrade(id);
-        if (state.data) navigate("#beranda");
+        // Ganti daftar kelas di menu tanpa menutup drawer dan tanpa memaksa pindah halaman
+        await loadGrade(id, { preserveView: true });
+        if (state.data && state.route.type === "home") {
+          renderHome();
+        }
       });
     });
   }
@@ -789,9 +938,39 @@
                    </div>`
                 : `<div></div>`
             }
-            <button type="button" class="done-toggle-btn ${done ? "is-done" : ""}" id="rpmDoneBtn" aria-pressed="${done}">
-              ${done ? "✓ Selesai Diajarkan" : "Tandai Selesai Diajarkan"}
-            </button>
+            <div class="rpm-header-right">
+              <div class="prompt-wrap">
+                <button type="button" class="prompt-ai-btn" id="promptAiBtn" aria-haspopup="menu" aria-expanded="false" title="Salin prompt untuk ditempel ke AI">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                    <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+                  </svg>
+                  <span>Prompt AI</span>
+                </button>
+                <div class="prompt-menu" id="promptAiMenu" role="menu" hidden>
+                  <div class="prompt-menu-head">Salin Prompt untuk AI (${esc(meeting.code)})</div>
+                  <button type="button" class="prompt-menu-item" role="menuitem" data-prompt-mode="lengkap">
+                    <span class="prompt-menu-title">Paket Lengkap</span>
+                    <span class="prompt-menu-sub">Materi, alur 3 JP, &amp; integrasi dunia nyata</span>
+                  </button>
+                  <button type="button" class="prompt-menu-item" role="menuitem" data-prompt-mode="materi">
+                    <span class="prompt-menu-title">Materi &amp; Analogi SMP</span>
+                    <span class="prompt-menu-sub">Konsep inti, analogi harian, &amp; visual PID</span>
+                  </button>
+                  <button type="button" class="prompt-menu-item" role="menuitem" data-prompt-mode="alur">
+                    <span class="prompt-menu-title">Alur Pembelajaran</span>
+                    <span class="prompt-menu-sub">Skenario 120 menit, ice breaking, diferensiasi</span>
+                  </button>
+                  <button type="button" class="prompt-menu-item" role="menuitem" data-prompt-mode="dunia_nyata">
+                    <span class="prompt-menu-title">Integrasi Dunia Nyata</span>
+                    <span class="prompt-menu-sub">Studi kasus lokal Indonesia &amp; lintas disiplin</span>
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="done-toggle-btn ${done ? "is-done" : ""}" id="rpmDoneBtn" aria-pressed="${done}">
+                ${done ? "✓ Selesai Diajarkan" : "Tandai Selesai Diajarkan"}
+              </button>
+            </div>
           </div>
         </header>
 
@@ -818,6 +997,47 @@
         rpmDoneBtn.textContent = isNowDone ? "✓ Selesai Diajarkan" : "Tandai Selesai Diajarkan";
         if (rpmDocHeader) rpmDocHeader.classList.toggle("is-done", isNowDone);
       });
+    }
+
+    // Bind tombol kecil Salin Prompt AI
+    const promptBtn = document.getElementById("promptAiBtn");
+    const promptMenu = document.getElementById("promptAiMenu");
+    if (promptBtn && promptMenu) {
+      const closePromptMenu = () => {
+        promptMenu.hidden = true;
+        promptBtn.setAttribute("aria-expanded", "false");
+      };
+      promptBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = promptMenu.hidden;
+        promptMenu.hidden = !willOpen;
+        promptBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+      promptMenu.querySelectorAll(".prompt-menu-item").forEach((item) => {
+        item.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const mode = item.dataset.promptMode;
+          const label = item.querySelector(".prompt-menu-title")?.textContent || "Prompt AI";
+          const promptText = buildAiPrompt(meeting, mode);
+          const ok = await copyTextToClipboard(promptText);
+          closePromptMenu();
+          if (ok) {
+            playMenuSound();
+            showToast(`Prompt "${label}" tersalin — siap ditempel ke AI`);
+          } else {
+            showToast("Gagal menyalin prompt secara otomatis");
+          }
+        });
+      });
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (!promptMenu.hidden && !e.target.closest(".prompt-wrap")) {
+            closePromptMenu();
+          }
+        },
+        { capture: true }
+      );
     }
   }
 

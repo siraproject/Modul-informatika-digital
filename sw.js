@@ -1,4 +1,4 @@
-const CACHE_NAME = "modul-informatika-v4";
+const CACHE_NAME = "modul-informatika-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
