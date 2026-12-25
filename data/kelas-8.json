@@ -14,7 +14,7 @@
     "adminCount": 7,
     "meetingCount": 19,
     "lkpdCount": 19,
-    "chapterCount": 17
+    "chapterCount": 5
   },
   "chapters": [
     {
@@ -26,92 +26,32 @@
       ]
     },
     {
-      "title": "Bab 5A: Komponen Sistem Komputer",
+      "title": "Bab 5A–5C: Sistem Komputer, Heksadesimal, Memori, & Gerbang Logika",
       "meetingIds": [
-        "pertemuan-04"
-      ]
-    },
-    {
-      "title": "Bab 5B: Pengalamatan Memori & Bilangan Heksadesimal",
-      "meetingIds": [
-        "pertemuan-05"
-      ]
-    },
-    {
-      "title": "Bab 5B: Pengalamatan Memori",
-      "meetingIds": [
-        "pertemuan-06"
-      ]
-    },
-    {
-      "title": "Bab 5C: Central Processing Unit & Gerbang Logika",
-      "meetingIds": [
+        "pertemuan-04",
+        "pertemuan-05",
+        "pertemuan-06",
         "pertemuan-07"
       ]
     },
     {
-      "title": "Bab 5D: Jaringan Komputer",
+      "title": "Bab 5D–5F: Jaringan Komputer, Komunikasi Ponsel (BTS), & Keamanan Internet",
       "meetingIds": [
-        "pertemuan-08"
-      ]
-    },
-    {
-      "title": "Bab 5D: Jaringan Komputer (Routing)",
-      "meetingIds": [
-        "pertemuan-09"
-      ]
-    },
-    {
-      "title": "Bab 5E: Komunikasi Data pada Ponsel",
-      "meetingIds": [
-        "pertemuan-10"
-      ]
-    },
-    {
-      "title": "Bab 5F: Terhubung ke Internet dengan Aman",
-      "meetingIds": [
-        "pertemuan-11"
-      ]
-    },
-    {
-      "title": "Bab 5D–5F: Jaringan, Ponsel, & Keamanan Internet",
-      "meetingIds": [
+        "pertemuan-08",
+        "pertemuan-09",
+        "pertemuan-10",
+        "pertemuan-11",
         "pertemuan-12"
       ]
     },
     {
-      "title": "Bab 5G: Perangkat Lunak Aplikasi & Fitur Aplikasi",
+      "title": "Bab 5G–5J: Aplikasi Perkantoran, Laporan Integratif, & Presentasi",
       "meetingIds": [
-        "pertemuan-13"
-      ]
-    },
-    {
-      "title": "Bab 5G: Fitur Aplikasi Perkantoran",
-      "meetingIds": [
-        "pertemuan-14"
-      ]
-    },
-    {
-      "title": "Bab 5H: Pembuatan Laporan Integratif",
-      "meetingIds": [
-        "pertemuan-15"
-      ]
-    },
-    {
-      "title": "Bab 5H: Penyelesaian Laporan Integratif",
-      "meetingIds": [
-        "pertemuan-16"
-      ]
-    },
-    {
-      "title": "Bab 5I–5J: Merangkum Konten Digital & Uji Kompetensi Bab 5G–5I",
-      "meetingIds": [
-        "pertemuan-17"
-      ]
-    },
-    {
-      "title": "Bab 5J: Evaluasi Menyeluruh Bab 5 & Gelar Presentasi Laporan",
-      "meetingIds": [
+        "pertemuan-13",
+        "pertemuan-14",
+        "pertemuan-15",
+        "pertemuan-16",
+        "pertemuan-17",
         "pertemuan-18"
       ]
     },

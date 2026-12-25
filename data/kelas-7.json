@@ -14,7 +14,7 @@
     "adminCount": 7,
     "meetingCount": 20,
     "lkpdCount": 20,
-    "chapterCount": 7
+    "chapterCount": 5
   },
   "chapters": [
     {
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "title": "Bab 5A: Sistem Komputer",
+      "title": "Bab 5A: Sistem Komputer & Biner",
       "meetingIds": [
         "pertemuan-06",
         "pertemuan-07",
@@ -47,28 +47,18 @@
       ]
     },
     {
-      "title": "Bab 5C: Pengantar Jaringan Komputer dan Internet",
+      "title": "Bab 5C–5D: Jaringan Komputer, Keamanan Koneksi, & Uji Kompetensi",
       "meetingIds": [
-        "pertemuan-15"
-      ]
-    },
-    {
-      "title": "Bab 5C–5D: Keamanan Konektivitas & Uji Kompetensi Bab 5",
-      "meetingIds": [
+        "pertemuan-15",
         "pertemuan-16"
       ]
     },
     {
-      "title": "Proyek Terpadu Pembelajaran Mendalam",
+      "title": "Proyek Terpadu Pembelajaran Mendalam & Review SAS",
       "meetingIds": [
         "pertemuan-17",
         "pertemuan-18",
-        "pertemuan-19"
-      ]
-    },
-    {
-      "title": "Penguatan, Remedial, Pengayaan, & Review SAS",
-      "meetingIds": [
+        "pertemuan-19",
         "pertemuan-20"
       ]
     }
